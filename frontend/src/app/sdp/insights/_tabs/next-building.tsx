@@ -125,7 +125,7 @@ function StackDiagram() {
       </div>
       <div className="mt-3 flex flex-wrap items-center gap-2">
         <Eyebrow>Cases</Eyebrow>
-        <CaseChips ids={["H-0001", "H-0002", "H-0003", "H-0004", "H-0005", "H-0006", "C-0014"]} max={7} />
+        <CaseChips ids={["H-0003", "H-0004", "H-0005", "H-0006"]} max={4} />
       </div>
     </div>
   );

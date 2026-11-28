@@ -97,7 +97,7 @@ export const CONTRACTORS: {
         "3 of the 6 repairs came back, and a 7th report (C-0014) is open now",
         "9 of the project's 17 reopened defects are in Block A",
       ],
-      caseIds: ["H-0001", "H-0002", "H-0003", "H-0004", "H-0005", "H-0006", "C-0014"],
+      caseIds: ["H-0003", "H-0004", "H-0005", "H-0006"],
     },
   },
   {
@@ -212,7 +212,7 @@ export const RECOMMENDATIONS: { action: string; evidence: string; owner: string;
     action: "Review the bathroom waterproofing and floor trap detail",
     evidence: "10 of 26 water leaks came through the ceiling from the unit above. In Stack 08, 3 of 6 repairs came back.",
     owner: "Design team",
-    caseIds: ["H-0001", "H-0002", "H-0003", "H-0004", "H-0007", "H-0040", "H-0042", "H-0046", "H-0060", "C-0014"],
+    caseIds: ["H-0003", "H-0004", "H-0007", "H-0040", "H-0042", "H-0046", "H-0060"],
   },
   {
     action: "Pressure-test pipe shafts and risers before they are closed up",
@@ -224,7 +224,7 @@ export const RECOMMENDATIONS: { action: string; evidence: string; owner: string;
     action: "Add a reopen-rate KPI to the main contractor's contract",
     evidence: "21% of Contractor Alpha's repairs came back, against 6% for Contractor Gamma.",
     owner: "Procurement",
-    caseIds: ["H-0002", "H-0003", "H-0004", "H-0070", "H-0074", "H-0078", "H-0080", "H-0100", "H-0108"],
+    caseIds: ["H-0003", "H-0004", "H-0070", "H-0074", "H-0078", "H-0080", "H-0100", "H-0108"],
   },
   {
     action: "Have an engineer sign off structural crack repairs before closing",

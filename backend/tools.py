@@ -28,6 +28,7 @@ import smtplib
 import sqlite3
 import sys
 import threading
+import uuid
 from contextlib import contextmanager
 from contextvars import ContextVar
 from datetime import datetime
@@ -196,6 +197,7 @@ def _emit(conn: sqlite3.Connection, case_id: Optional[str], event_type: str, mes
 
 
 def _next_id(conn: sqlite3.Connection, table: str, column: str, prefix: str, width: int) -> str:
+    db.lock_for_write(conn)  # read the highest ID and insert the next one atomically (see db.lock_for_write)
     rows = conn.execute(f"SELECT {column} AS v FROM {table} WHERE {column} LIKE ?", (f"{prefix}-%",)).fetchall()
     n = max((int(m.group(1)) for r in rows if (m := re.match(rf"{prefix}-(\d+)$", r["v"]))), default=0)
     return f"{prefix}-{n + 1:0{width}d}"
@@ -490,7 +492,7 @@ def _reassignment_options(conn: sqlite3.Connection, case: dict, kind: str, curre
 
 def _save_photo(conn: sqlite3.Connection, case_id: str, photo: Optional[str], kind: str) -> Optional[dict]:
     """Store a photo given as a data URL (from the browser) or a local file path. Saved as
-    uploads/<case>_<photo>_<kind>.<ext> like the web app."""
+    uploads/<case>_<photo>_<kind>_<random>.<ext> like the web app."""
     if not photo:
         return None
     if kind not in PHOTO_KINDS:
@@ -514,7 +516,8 @@ def _save_photo(conn: sqlite3.Connection, case_id: str, photo: Optional[str], ki
     if len(raw) > MAX_PHOTO_BYTES:
         raise ToolError("That photo is too large (max 15 MB).")
     photo_id = db.next_record_id(conn, "case_photos")
-    name = f"{case_id}_{photo_id}_{kind}.{ext}"
+    # Random suffix: a demo reset restarts case and photo IDs, and a reused URL would show the browser's cached old photo.
+    name = f"{case_id}_{photo_id}_{kind}_{uuid.uuid4().hex[:8]}.{ext}"
     up = db.scoped_dir(UPLOADS_DIR)
     up.mkdir(parents=True, exist_ok=True)
     (up / name).write_bytes(raw)

@@ -85,7 +85,9 @@ export function StackHeatmap({
 }) {
   const flash = useNewlyLinked(rows, viewKey);
   return (
-    <div className="overflow-x-auto">
+    // Padding (cancelled by the negative margin) leaves room for the open-case pulse, which grows a cell to 1.35x:
+    // without it a pulsing edge cell overflows for a moment and the scrollbar blinks on and off.
+    <div className="-m-2 overflow-x-auto p-2">
       <table className="border-separate border-spacing-[4px] text-xs">
         <thead>
           <tr>

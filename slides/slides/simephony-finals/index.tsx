@@ -800,7 +800,7 @@ const WhyItMatters: Page = () => {
             <div style={{ fontSize: 46, fontWeight: 900, color: blue, marginTop: 14, lineHeight: 1.1 }}>Beyond the DLP</div>
             <div style={{ fontSize: 24, lineHeight: 1.4, color: muted, marginTop: 12 }}>Where repairs did not resolve a defect, responsibility may continue after the DLP ends.</div>
           </div>
-          <div style={{ flex: 1, borderRadius: 20, border: `2px solid ${line}`, background: card, padding: '30px 36px', ...reveal(arrived, 850, 'translateY(12px)') }}>
+          <div style={{ flex: 1, borderRadius: 20, border: `2px solid ${line}`, background: card, padding: '30px 36px', ...reveal(arrived, 850, 'translateY(12px)'), minWidth: '0px', minHeight: '0px', maxWidth: 'none', maxHeight: 'none', flexShrink: '0', flexGrow: '0', flexBasis: 'auto', width: '1170px', height: '331.59px', translate: '0px 0px' }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 18 }}>
               <div style={{ fontSize: 21, fontWeight: 800, letterSpacing: '0.12em', color: 'var(--osd-accent)' }}>THE CASE</div>
               <span style={{ display: 'inline-flex', alignItems: 'center', gap: 10, background: '#C64A1F', color: '#fff', borderRadius: 8, padding: '6px 14px', fontSize: 18, fontWeight: 800, letterSpacing: '0.12em' }}>
@@ -818,7 +818,7 @@ const WhyItMatters: Page = () => {
         </div>
       </div>
 
-      <div style={{ position: 'absolute', left: PAD_X, right: PAD_X, bottom: 150, display: 'flex', alignItems: 'center', gap: 28, background: BLOCK, color: BLOCK_TEXT, borderRadius: 16, padding: '18px 28px', ...reveal(arrived, 1150, 'translateY(12px)'), translate: '0px -51.23px', minWidth: '0px', minHeight: '0px', maxWidth: 'none', maxHeight: 'none', flexShrink: '0', flexGrow: '0', flexBasis: 'auto', width: '1680px', height: '209.43px' }}>
+      <div style={{ position: 'absolute', left: PAD_X, right: PAD_X, bottom: 150, display: 'flex', alignItems: 'center', gap: 28, background: BLOCK, color: BLOCK_TEXT, borderRadius: 16, padding: '18px 28px', ...reveal(arrived, 1150, 'translateY(12px)'), translate: '0px -112.49px', minWidth: '0px', minHeight: '0px', maxWidth: 'none', maxHeight: 'none', flexShrink: '0', flexGrow: '0', flexBasis: 'auto', width: '1680px', height: '160.73px' }}>
         <div style={{ fontSize: 20, fontWeight: 800, letterSpacing: '0.12em', color: BLOCK_HI, flexShrink: 0, lineHeight: 1.3 }}>
           WHY IT MATTERS
           <br />
@@ -829,7 +829,7 @@ const WhyItMatters: Page = () => {
           <b>“customer communications, disputes and defects”</b>, and plans to <b>“deepen AI integration across all business functions”</b>.
         </div>
       </div>
-      <p style={{ position: 'absolute', left: PAD_X, right: PAD_X, bottom: 108, fontSize: 17, color: soft, margin: 0, translate: '2px -27.23px' }}>
+      <p style={{ position: 'absolute', left: PAD_X, right: PAD_X, bottom: 108, fontSize: 17, color: soft, margin: 0, translate: '9.42px -99.48px' }}>
         Sources: High Court ruling, New Straits Times, 18 Nov 2026 · SDP Sustainability Report 2024 · SDP Integrated Annual Report 2024.
       </p>
       <Footer chapter={0} />

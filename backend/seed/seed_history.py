@@ -393,53 +393,6 @@ def seed_history():
         # -------------------------------------------------------------------
         print("Seeding planted defect story (A-12-08 & Stack A-08)...")
 
-        # Prior Leak 1 in A-12-08 (~13 months ago)
-        c1_time = now - timedelta(days=400)
-        add_case(
-            case_id="H-0001",
-            unit_id="A-12-08",
-            category="water_leak",
-            sub_category="ceiling_leak",
-            location="master bedroom ceiling",
-            summary="Brown water patch and minor dripping from ceiling",
-            description="Water dripping from ceiling slab in master bedroom wardrobe corner. Spread after rain.",
-            urgency="high",
-            status="CLOSED",
-            technician_id="T-01",
-            occurrence_count=1,
-            reopen_count=0,
-            created_at=c1_time,
-            closed_at=c1_time + timedelta(days=8),
-            verification_status="verified",
-            inspection_outcome="VALID_DEFECT",
-            verification_result="FIXED",
-            verification_note="Checked ceiling after rain, dry and fixed.",
-        )
-
-        # Prior Leak 2 in A-12-08 (~5 months ago, reopened once)
-        c2_time = now - timedelta(days=150)
-        add_case(
-            case_id="H-0002",
-            unit_id="A-12-08",
-            category="water_leak",
-            sub_category="ceiling_leak",
-            location="master bedroom ceiling",
-            summary="Ceiling leaking again at the same spot in master bedroom",
-            description="Water mark reappeared in master bedroom ceiling. Smells damp and paint bubbling.",
-            urgency="high",
-            status="CLOSED",
-            technician_id="T-01",
-            occurrence_count=2,
-            reopen_count=1,
-            created_at=c2_time,
-            closed_at=c2_time + timedelta(days=15),
-            verification_status="verified",
-            inspection_outcome="VALID_DEFECT",
-            verification_result="FIXED",
-            verification_note="Sealant reapplied by technician and verified dry.",
-            related_case_links=[("H-0001", "Same unit A-12-08, previous ceiling leak incident", 0.94)],
-        )
-
         # Stack A-08 Vertical Cluster (Water leaks along shared drainage riser)
         stack_cases = [
             ("H-0003", "A-11-08", -300, 10, "Water seepage from upper floor slab into bathroom ceiling"),
@@ -469,7 +422,6 @@ def seed_history():
                 inspection_outcome="VALID_DEFECT",
                 verification_result="FIXED",
                 verification_note="Tested and confirmed dry.",
-                related_case_links=[("H-0002", "Same vertical stack A-08 drainage riser line", 0.88)],
             )
 
         # -------------------------------------------------------------------
@@ -829,10 +781,10 @@ def seed_history():
                 ])
 
         # -------------------------------------------------------------------
-        # 5. Seed SI-002 (Stack A-08 Leaks) & Pending Approval
+        # 5. Seed SI-002 (Stack A-08 Leaks)
         # -------------------------------------------------------------------
-        print("Seeding SI-002 (Stack A-08 Leaks) & pending escalation approval...")
-        si2_related = ["H-0001", "H-0002", "H-0003", "H-0004", "H-0005", "H-0006", "H-0007"]
+        print("Seeding SI-002 (Stack A-08 Leaks)...")
+        si2_related = ["H-0003", "H-0004", "H-0005", "H-0006", "H-0007"]
         systemic_issues_to_insert.append((
             "SI-002",
             "Ceiling leak & riser seepage - Stack A-08",
@@ -846,26 +798,9 @@ def seed_history():
             (now - timedelta(days=1)).isoformat(),
             "open",
             "Extra inspection of unit A-12-08 and stack A-08 shared drainage riser pipe.",
-            "APR-0002",
+            None,
         ))
 
-        approvals_to_insert.append((
-            "APR-0002", "H-0002",
-            json.dumps([
-                "3rd occurrence of ceiling leak reported in unit A-12-08",
-                "Stack A-08 vertical leak cluster detected (units A-12-08, A-11-08, A-10-08, A-9-08, A-12-07)",
-            ]),
-            "pending", None, (now - timedelta(days=1)).isoformat(), None,
-        ))
-
-        events_to_insert.append((
-            "H-0002", "inspection.requested", json.dumps({"approval_id": "APR-0002", "systemic_issue_id": "SI-002"}), (now - timedelta(days=1)).isoformat(),
-        ))
-        outbox_to_insert.append((
-            "H-0002", "sdp.staff@example.com", "[Approval Needed] Extra Inspection for A-12-08 (SI-002)",
-            "RecurrenceAgent detected 3rd occurrence in A-12-08 and stack A-08 cluster. Please review and approve.",
-            "sent", None, (now - timedelta(days=1)).isoformat(),
-        ))
 
         # -------------------------------------------------------------------
         # 6. Database Insertion

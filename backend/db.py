@@ -81,6 +81,14 @@ def write_conn(path: Path | None = None):
         yield conn
 
 
+def lock_for_write(conn: sqlite3.Connection) -> None:
+    """Take the write lock now, unless this connection's transaction already holds it, so a "next ID" read and
+    the insert that uses it are atomic. Without it two writers (say two reports' agents) can both read CE-0041
+    as the highest ID and both insert CE-0042. The lock lasts until the caller's commit."""
+    if not conn.in_transaction:  # Python opens a transaction only at the first write, which takes the lock
+        conn.execute("BEGIN IMMEDIATE")
+
+
 def is_busy(error: BaseException) -> bool:
     """True for SQLITE_BUSY / SQLITE_LOCKED: another connection held the write lock past the busy timeout."""
     code = getattr(error, "sqlite_errorcode", None)
@@ -127,6 +135,7 @@ def next_record_id(conn: sqlite3.Connection, table: str) -> str:
     if table not in identifiers:
         raise ValueError(f"Unsupported record ID table: {table}")
     id_column, prefix = identifiers[table]
+    lock_for_write(conn)
     last_id = conn.execute(
         f"""
         SELECT {id_column} FROM {table}

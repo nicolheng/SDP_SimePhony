@@ -256,7 +256,7 @@ export default function Actions() {
           {!st && <p className="mt-4 text-sm text-zinc-500">Deadlines are calculated by the backend. Start it to see them.</p>}
         </Panel>
 
-        <Panel title="Buyers to Call Back" className="min-w-0">
+        <Panel title="Buyer Comments" className="min-w-0">
           {callBacks.length === 0 ? (
             <div className="flex items-center gap-3 rounded-xl bg-emerald-50 p-4 ring-1 ring-emerald-200/70">
               <CheckCircle2 className="size-5 text-emerald-600" />
