@@ -1221,28 +1221,28 @@ const Motto = ({ id, bg, color, children }: { id: string; bg: string; color: str
 
 
 const Solution: Page = () => {
-  // No camera: the three apps rise in together, then the "proof" circle and the "know the unknown" block (0.9 s).
+  // No camera: the three apps rise in together, then the "Prevent" circle and the "know the unknown" block (0.9 s).
   const arrived = useArrived();
   const done = useTimeline([900]) >= 1;
   return (
     <Frame
-      eyebrow="Appendix H · The three apps"
-      mark="H"
+      eyebrow="03 · Solution · The three apps"
+      chapter={1}
       title={
         <>
-          Simephony: From complaint <Arrow color={muted} size={56} /> resolution <Arrow color={muted} size={56} />{' '}
+          Simephony: From report <Arrow color={muted} size={56} /> Resolve <Arrow color={muted} size={56} />{' '}
           <span style={{ position: 'relative', color: 'var(--osd-accent)' }}>
-            proof
-            <svg viewBox="0 0 200 90" style={{ position: 'absolute', left: -16, top: -10, width: 190, height: 96, overflow: 'visible' }}>
+            Prevent
+            <svg viewBox="0 0 280 90" style={{ position: 'absolute', left: -20, top: -10, width: 266, height: 96, overflow: 'visible' }}>
               <ellipse
-                cx="100"
+                cx="140"
                 cy="46"
-                rx="96"
+                rx="136"
                 ry="38"
                 fill="none"
                 stroke="#C64A1F"
                 strokeWidth="4"
-                transform="rotate(-4 100 46)"
+                transform="rotate(-3 140 46)"
                 pathLength={1}
                 strokeDasharray="1"
                 strokeDashoffset={done ? 0 : 1}
@@ -1253,7 +1253,7 @@ const Solution: Page = () => {
         </>
       }
     >
-      <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 60 }}>
+      <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 60, translate: '0px -29.8px' }}>
         <div style={{ width: 360, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 16, ...reveal(arrived, 100, 'translateY(18px)') }}>
           <RoleLabel>BUYER</RoleLabel>
           <Phone src={appBuyer} alt="Buyer app: check and sign off screen" />
@@ -1282,7 +1282,7 @@ const Solution: Page = () => {
           <RoleCaption>Review unit history before arrival to deliver verified repairs.</RoleCaption>
         </div>
       </div>
-      <div style={{ background: BLOCK, color: BLOCK_TEXT, borderRadius: 16, padding: '18px 30px', position: 'absolute', left: 0, right: 0, bottom: 0, ...reveal(done, 0, 'translateY(12px)') }}>
+      <div style={{ background: BLOCK, color: BLOCK_TEXT, borderRadius: 16, padding: '18px 30px', position: 'absolute', left: 0, right: 0, bottom: 0, ...reveal(done, 0, 'translateY(12px)'), translate: '0px -30.26px' }}>
         <span style={{ fontSize: 26, fontWeight: 800 }}>
           Simephony helps developers <span style={{ color: BLOCK_HI }}>know the unknown.</span>
         </span>
@@ -3187,6 +3187,8 @@ Close on the band: this is exactly what SDP set out to prevent — zero defects 
   // 03 Problem (0:25–0:45)
   `[0:25–0:45] And it is not one case. In a study of 104 Malaysian homebuyers, 95% had problems with how complaints were handled, 70% saw the same defect more than once, and 1 in 2 were never asked to sign off a repair.
 For buyers, “repaired” is not checked. For the developer, each report is an isolated ticket, so a recurring defect is nobody’s job to notice. Defects get closed, not resolved.`,
+  // 04 Solution · the three apps
+  'The three apps — buyer, SDP console, technician.',
   // 04 Solution flow (0:45–1:15)
   `[0:45–1:15] Simephony. Let the recording run (20–30 s) and narrate the six steps across the top:
 the buyer reports with a photo; AI triages it — valid or invalid, with the unit’s history; the technician fixes it with an AI repair guide; SDP approves; the buyer signs off a checklist; the case closes only when both confirm.`,
@@ -3237,7 +3239,6 @@ Only the repeat-visit part is counted as cash: 12,000 × RM32.20 = RM0.39m, line
   'Appendix G: meet the team.',
   'Appendix H1: the full recorded walkthrough, buyer and technician side by side (about 2 minutes, with sound).',
   'Appendix H2: the people / AI-agent workflow across report, inspect, verify and recurrence.',
-  'Appendix H3: the three apps — buyer, SDP console, technician.',
   'Appendix H4: the stack-08 leak animation — five tickets become one pattern — and normal system vs Simephony.',
   'Appendix H5: what’s different — today’s defect apps, SDP’s included, track tickets. None we found applies AI to homebuyer reports, verifies with the buyer, or links recurring cases. One engine, configured per township, scales across all 27 — and later past the DLP.',
   'Appendix H6: readiness — four defect scenarios run end to end with 750+ automated tests. It sits beside the CCC and Procore — batch import in the pilot, APIs later — and data can stay in Malaysia.',
@@ -3247,6 +3248,7 @@ export default [
   Cover,
   WhyItMatters,
   Problem,
+  Solution,
   SimephonyFlow,
   FeatToday,
   FeatInsights,
@@ -3277,7 +3279,6 @@ export default [
   Team,
   Demo,
   HowItWorks,
-  Solution,
   Innovation,
   Different,
   Feasibility,
