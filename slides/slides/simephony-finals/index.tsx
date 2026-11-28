@@ -825,8 +825,8 @@ const WhyItMatters: Page = () => {
           TO SDP
         </div>
         <div style={{ fontSize: 23, lineHeight: 1.4 }}>
-          SDP aims for <b>“zero defects in end products”</b>, set up a Command &amp; Contact Centre for{' '}
-          <b>“customer communications, disputes and defects”</b>, and plans to <b>“deepen AI integration across all business functions”</b>.
+          SDP is committed to delivering <span style={{ fontWeight: '700' }}>zero-defect products</span>, strengthening<span style={{ fontWeight: '700' }}>{' customer engagement'}</span> through its Command & Contact Centre, and advancing <span style={{ fontWeight: '700' }}>AI integration</span> across its business operations<b>{''}</b>{''}{''}
+          <b>{''}</b>{''}<b>{''}</b>.
         </div>
       </div>
       <p style={{ position: 'absolute', left: PAD_X, right: PAD_X, bottom: 108, fontSize: 17, color: soft, margin: 0, translate: '9.42px -99.48px' }}>
